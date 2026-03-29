@@ -23,21 +23,20 @@ public class App {
 
         //Get the mortgage period in years
         System.out.print("Period in Years: ");
-        int years = scanner.nextInt();
+        byte years = scanner.nextByte();
 
         scanner.nextLine();
 
         //Doing the math...
-        double r = ( (double) annualInterestRate / (double) PERCENT) / (double) MONTHS_IN_YEAR;
-        int n = years * 12;
-        double result = principal * ((r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1));
+        float monthlyInterest = ( (float) annualInterestRate / (float) PERCENT) / (float) MONTHS_IN_YEAR;
+        int numberOfPayments = years * MONTHS_IN_YEAR;
+        double mortgage = principal * ((monthlyInterest * Math.pow(1 + monthlyInterest, numberOfPayments)) / (Math.pow(1 + monthlyInterest, numberOfPayments) - 1));
 
         //Currency conversion
-        NumberFormat currency = NumberFormat.getCurrencyInstance(); //NumberFormat is an abstract class, so you cannot create an instance of it directly. Instead, you can use one of its static factory methods, such as getCurrencyInstance(), to get an instance of a concrete subclass that is configured to format numbers in a specific way.
-        String monthlyPayment = currency.format(result);
+        String mortgageFormatted = NumberFormat.getCurrencyInstance().format(mortgage);
 
         //Display monthly payment
-        System.out.println("Monthly Payment: " + monthlyPayment);
+        System.out.println("Monthly Payment: " + mortgageFormatted);
 
   
 
